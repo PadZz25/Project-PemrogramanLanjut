@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="drawio" type="device">
+  <diagram id="d1" name="Peta Penalaran R4">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1420" pageHeight="900" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c3" value="&lt;b&gt;Peta Penalaran / Alur Pembuktian Rule R4: layak_garansi(T) — Query Q1 ?- layak_garansi(t003).&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Times New Roman;fontSize=16;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="12" width="1340" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="q" value="&lt;b&gt;?- layak_garansi(t003).&lt;/b&gt;" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;fontFamily=Times New Roman;fontSize=13;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="560" y="60" width="300" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="r" value="&lt;b&gt;Unifikasi dengan kepala rule R4 → T = t003&lt;/b&gt;&lt;br&gt;layak_garansi(T) :- klaim_garansi(T, Akar, Hari, Segel),&lt;br&gt;Hari =&amp;lt; 30, Segel == utuh,&lt;br&gt;\+ kelalaian_pengguna(Akar)." style="rounded=0;arcSize=18;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="460" y="140" width="500" height="92" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" value="&lt;b&gt;Syarat 1 — klaim_garansi(t003, Akar, Hari, Segel)&lt;/b&gt;&lt;br&gt;cocok dengan fakta → Akar = debu_menumpuk, Hari = 12, Segel = utuh&lt;br&gt;→ terbukti" style="rounded=0;arcSize=18;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="460" y="275" width="500" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="&lt;b&gt;Syarat 2 — Hari =&amp;lt; 30&lt;/b&gt;&lt;br&gt;12 =&amp;lt; 30 → terbukti" style="rounded=0;arcSize=18;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="460" y="385" width="500" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="&lt;b&gt;Syarat 3 — Segel == utuh&lt;/b&gt;&lt;br&gt;utuh == utuh → terbukti" style="rounded=0;arcSize=18;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="460" y="479" width="500" height="54" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="&lt;b&gt;Syarat 4 — \+ kelalaian_pengguna(debu_menumpuk)&lt;/b&gt;&lt;br&gt;tidak ada fakta kelalaian_pengguna(debu_menumpuk)&lt;br&gt;→ negasi (\+) berhasil → terbukti" style="rounded=0;arcSize=18;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="460" y="573" width="500" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="hasil" value="&lt;b&gt;Hasil: true&lt;/b&gt;&lt;br&gt;Tiket T003 LAYAK klaim garansi" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;fontFamily=Times New Roman;fontSize=13;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="535" y="685" width="350" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="" style="html=1;rounded=0;endArrow=block;endFill=1;endSize=10;startArrow=none;strokeColor=#000000;strokeWidth=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="q" target="r">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="" style="html=1;rounded=0;endArrow=block;endFill=1;endSize=10;startArrow=none;strokeColor=#000000;strokeWidth=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="r" target="s1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="" style="html=1;rounded=0;endArrow=block;endFill=1;endSize=10;startArrow=none;strokeColor=#000000;strokeWidth=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="" style="html=1;rounded=0;endArrow=block;endFill=1;endSize=10;startArrow=none;strokeColor=#000000;strokeWidth=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="" style="html=1;rounded=0;endArrow=block;endFill=1;endSize=10;startArrow=none;strokeColor=#000000;strokeWidth=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="s3" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="" style="html=1;rounded=0;endArrow=block;endFill=1;endSize=10;startArrow=none;strokeColor=#000000;strokeWidth=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="s4" target="hasil">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fakta" value="&lt;b&gt;Fakta yang dipakai (knowledge base)&lt;/b&gt;&lt;br&gt;klaim_garansi(t003, debu_menumpuk, 12, utuh).&lt;br&gt;klaim_garansi(t004, tumpahan_cairan, 20, utuh).&lt;br&gt;klaim_garansi(t005, lonjakan_listrik, 45, utuh).&lt;br&gt;kelalaian_pengguna(tumpahan_cairan).&lt;br&gt;kelalaian_pengguna(jatuh_fisik)." style="rounded=0;arcSize=18;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="40" y="275" width="340" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="" style="html=1;rounded=0;endArrow=open;endFill=0;endSize=10;startArrow=none;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=6 4;exitX=1.0000;exitY=0.2188;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="fakta" target="s1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="" style="html=1;rounded=0;endArrow=open;endFill=0;endSize=10;startArrow=none;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=6 4;exitX=0.7647;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="fakta" target="s4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="300" y="608" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c12" value="dicocokkan" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=11;fontColor=#000000;spacing=2;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="384" y="288" width="74" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="dicek negasinya" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=11;fontColor=#000000;spacing=2;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="306" y="586" width="150" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" value="&lt;font color=&quot;#C00000&quot;&gt;&lt;b&gt;Pembanding: ?- layak_garansi(t005).&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#C00000&quot;&gt;Hari = 45 → 45 =&amp;lt; 30 gagal&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#C00000&quot;&gt;&lt;b&gt;Hasil: false (masa garansi habis)&lt;/b&gt;&lt;/font&gt;" style="rounded=0;arcSize=18;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C00000;strokeWidth=1;dashed=1;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="375" width="340" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" value="&lt;font color=&quot;#C00000&quot;&gt;&lt;b&gt;Pembanding Q2: ?- layak_garansi(t004).&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#C00000&quot;&gt;kelalaian_pengguna(tumpahan_cairan) terbukti → \+ gagal&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#C00000&quot;&gt;&lt;b&gt;Hasil: false (kelalaian pengguna)&lt;/b&gt;&lt;/font&gt;" style="rounded=0;arcSize=18;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#C00000;strokeWidth=1;dashed=1;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="571" width="340" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" value="" style="html=1;rounded=0;endArrow=open;endFill=0;endSize=10;startArrow=none;strokeColor=#C00000;strokeWidth=1;dashed=1;dashPattern=6 4;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="s2" target="f5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" value="" style="html=1;rounded=0;endArrow=open;endFill=0;endSize=10;startArrow=none;strokeColor=#C00000;strokeWidth=1;dashed=1;dashPattern=6 4;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="s4" target="f4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" value="Catatan: syarat diperiksa berurutan dari kiri ke kanan. Begitu satu syarat tidak dapat dibuktikan dan tidak ada&lt;br&gt;fakta klaim_garansi/4 lain untuk tiket yang sama, Prolog berhenti dan menjawab false." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="770" width="920" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lg" value="&lt;b&gt;Keterangan&lt;/b&gt;" style="rounded=0;arcSize=18;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;align=left;verticalAlign=top;spacingLeft=10;spacingRight=10;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="700" width="380" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="la0" value="" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1018" y="741" width="2" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="lb0" value="" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1088" y="741" width="2" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" value="" style="html=1;rounded=0;endArrow=block;endFill=1;endSize=10;startArrow=none;strokeColor=#000000;strokeWidth=1;exitX=0.5000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="la0" target="lb0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" value="langkah pembuktian (syarat terbukti)" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Times New Roman;fontSize=11;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="733" width="270" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="la1" value="" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1018" y="765" width="2" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="lb1" value="" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1088" y="765" width="2" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" value="" style="html=1;rounded=0;endArrow=open;endFill=0;endSize=10;startArrow=none;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=6 4;exitX=0.5000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="la1" target="lb1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" value="pencocokan dengan fakta" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Times New Roman;fontSize=11;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="757" width="270" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="la2" value="" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1018" y="789" width="2" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="lb2" value="" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1088" y="789" width="2" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" value="" style="html=1;rounded=0;endArrow=open;endFill=0;endSize=10;startArrow=none;strokeColor=#C00000;strokeWidth=1;dashed=1;dashPattern=6 4;exitX=0.5000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.5000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="la2" target="lb2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" value="&lt;font color=&quot;#C00000&quot;&gt;syarat gagal → hasil false&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Times New Roman;fontSize=11;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="781" width="270" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="lgk" value="true" style="rounded=1;arcSize=18;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;align=center;verticalAlign=middle;spacingLeft=6;spacingRight=6;fontFamily=Times New Roman;fontSize=11;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="1018" y="812" width="70" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" value="kesimpulan akhir query" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Times New Roman;fontSize=11;fontColor=#000000;spacing=2;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="816" width="270" height="18" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
