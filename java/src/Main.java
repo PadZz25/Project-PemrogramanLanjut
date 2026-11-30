@@ -3,6 +3,7 @@ import exception.SparepartOutOfStockException;
 import model.KomponenHardware;
 import model.StatusTiket;
 import model.TiketServis;
+import model.WarrantyEligible;
 import service.BengkelService;
 import service.PrologBridge;
 
@@ -331,10 +332,30 @@ public class Main {
             System.out.printf("  %d. %s%n", i + 1, daftarAkar.get(i));
         }
 
-        System.out.print("Cek rekomendasi sparepart untuk salah satu akar (kosongkan jika batal): ");
-        String akarDipilih = scanner.nextLine().trim().toLowerCase();
-        if (akarDipilih.isEmpty()) {
+        System.out.printf(
+                "Pilih nomor (1-%d) atau ketik nama akar untuk cek rekomendasi sparepart (kosongkan jika batal): ",
+                daftarAkar.size());
+        String inputAkar = scanner.nextLine().trim();
+        if (inputAkar.isEmpty()) {
             return;
+        }
+
+        String akarDipilih;
+        if (inputAkar.matches("^\\d+$")) {
+            int pilihanAkar;
+            try {
+                pilihanAkar = Integer.parseInt(inputAkar);
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException(
+                        "Nomor pilihan akar harus antara 1 sampai " + daftarAkar.size() + ".");
+            }
+            if (pilihanAkar < 1 || pilihanAkar > daftarAkar.size()) {
+                throw new IllegalArgumentException(
+                        "Nomor pilihan akar harus antara 1 sampai " + daftarAkar.size() + ".");
+            }
+            akarDipilih = daftarAkar.get(pilihanAkar - 1);
+        } else {
+            akarDipilih = inputAkar.toLowerCase();
         }
 
         Map<String, String> rekomendasi = prologBridge.rekomendasiSparepart(akarDipilih);
@@ -371,7 +392,9 @@ public class Main {
         System.out.println("Ringkasan Audit Garansi " + tiket.getIdTiket() + ":");
         System.out.println("  - Akar kerusakan     : " + tiket.getAkarKerusakan());
         System.out.println("  - Tanggal selesai    : " + tiket.getTanggalSelesai() + " (" + selisihHari + " hari lalu)");
-        System.out.println("  - Masa garansi Java  : " + (tiket.isDalamMasaGaransi(hariIni) ? "MASIH BERLAKU (<= 30 hari)" : "HABIS (> 30 hari)"));
+        System.out.println("  - Masa garansi Java  : " + (tiket.isDalamMasaGaransi(hariIni)
+                ? "MASIH BERLAKU (<= " + WarrantyEligible.BATAS_GARANSI_HARI + " hari)"
+                : "HABIS (> " + WarrantyEligible.BATAS_GARANSI_HARI + " hari)"));
         System.out.println("  - Kondisi segel      : " + (tiket.isSegelUtuh() ? "utuh" : "rusak"));
         System.out.println("  - Keputusan Prolog   : " + (layakProlog ? "LAYAK GARANSI (true)" : "TIDAK LAYAK GARANSI (false)"));
     }
