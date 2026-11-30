@@ -51,3 +51,11 @@ diagnosis_akar(Gejala, Akar) :-
     gejala(Gejala),
     penyebab_berantai(Akar, Gejala),
     akar_masalah(Akar).
+
+% Batas 30 hari disamakan dengan WarrantyEligible.BATAS_GARANSI_HARI di Java.
+layak_garansi(T) :-
+    klaim_garansi(T, Akar, Hari, Segel),
+    Hari >= 0,
+    Hari =< 30,
+    Segel == utuh,
+    \+ kelalaian_pengguna(Akar).
