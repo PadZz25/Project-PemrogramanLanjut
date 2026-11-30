@@ -20,7 +20,7 @@ menyebabkan(overheat, thermal_throttling_gagal).
 menyebabkan(thermal_throttling_gagal, tegangan_tidak_stabil).
 menyebabkan(tegangan_tidak_stabil, overheat).
 
-% ID sp01-sp03 huruf kecil agar sinkron dengan kode SP01-SP03 di modul Java.
+% ID sp01-sp03.
 perlu_komponen(ic_power_rusak, sp01).
 perlu_komponen(kipas_macet, sp02).
 perlu_komponen(adaptor_putus, sp03).
