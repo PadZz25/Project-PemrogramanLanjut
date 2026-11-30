@@ -2,6 +2,7 @@ package service;
 
 import model.StatusTiket;
 import model.TiketServis;
+import model.WarrantyEligible;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -142,13 +143,13 @@ public class PrologBridge {
                         + "catch((retractall(klaim_garansi(%s, _, _, _)), "
                         + "assertz(klaim_garansi(%s, %s, %d, %s)), "
                         + "(layak_garansi(%s) -> writeln(true) ; writeln(false))), _, "
-                        + "((%d =< 30, %s == utuh, \\+ kelalaian_pengguna(%s)) -> writeln(true) ; writeln(false))))",
+                        + "((%d >= 0, %d =< %d, %s == utuh, \\+ kelalaian_pengguna(%s)) -> writeln(true) ; writeln(false))))",
                 idAtom, akarAtom, hari, segelAtom,
                 idAtom,
                 idAtom,
                 idAtom, akarAtom, hari, segelAtom,
                 idAtom,
-                hari, segelAtom, akarAtom);
+                hari, hari, WarrantyEligible.BATAS_GARANSI_HARI, segelAtom, akarAtom);
 
         List<String> baris = jalankanQuery(goal);
         return !baris.isEmpty() && "true".equalsIgnoreCase(baris.get(0).trim());
@@ -186,7 +187,7 @@ public class PrologBridge {
             List<String> stderr = stderrFuture.get(2, TimeUnit.SECONDS);
 
             int exitCode = proses.exitValue();
-            if (exitCode != 0 && stdout.isEmpty()) {
+            if (exitCode != 0) {
                 String detailErr = stderr.isEmpty() ? "exit code " + exitCode : String.join(" | ", stderr);
                 throw new IllegalStateException("Query Prolog gagal dijalankan: " + detailErr);
             }

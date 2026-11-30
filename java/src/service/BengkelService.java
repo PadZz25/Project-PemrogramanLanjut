@@ -18,6 +18,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
@@ -27,6 +28,7 @@ import java.util.stream.Collectors;
  */
 public class BengkelService {
     public static final Set<String> GEJALA_VALID = Set.of("mati_total", "overheat");
+    public static final Pattern FORMAT_ATOM_PROLOG = Pattern.compile("^[a-z][a-z0-9_]*$");
 
     private final Map<String, TiketServis> daftarTiket = new LinkedHashMap<>();
     private final Map<String, KomponenHardware> inventori = new LinkedHashMap<>();
@@ -149,17 +151,25 @@ public class BengkelService {
             throw new InvalidTicketFlowException(tiket.getStatus(), tujuan);
         }
 
-        // 2. Wajib isi akar kerusakan saat berpindah ke PERBAIKAN
+        // 2. Wajib isi akar kerusakan berformat atom Prolog valid saat berpindah ke PERBAIKAN
+        String akarNormal = null;
         if (tujuan == StatusTiket.PERBAIKAN) {
             if (akarKerusakan == null || akarKerusakan.isBlank()) {
                 throw new IllegalArgumentException(
                         "Kode akar kerusakan hasil diagnosis wajib diisi saat menuju status PERBAIKAN.");
             }
+            akarNormal = akarKerusakan.trim().toLowerCase();
+            if (!FORMAT_ATOM_PROLOG.matcher(akarNormal).matches()) {
+                throw new IllegalArgumentException(
+                        "Format kode akar kerusakan tidak valid: '" + akarKerusakan.trim()
+                                + "'. Gunakan format snake_case huruf kecil tanpa spasi "
+                                + "(contoh: debu_menumpuk, lonjakan_listrik, adaptor_putus, tumpahan_cairan, jatuh_fisik).");
+            }
         }
 
         // 3. Semua validasi lolos -> baru lakukan mutasi state
         if (tujuan == StatusTiket.PERBAIKAN) {
-            tiket.catatAkarKerusakan(akarKerusakan);
+            tiket.catatAkarKerusakan(akarNormal);
         }
         tiket.majukanStatus(tujuan);
     }
