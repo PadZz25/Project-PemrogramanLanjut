@@ -6,28 +6,28 @@
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="main" value="&lt;b&gt;Main&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=25;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;spacingTop=3;" vertex="1" parent="1">
-          <mxGeometry x="40" y="80" width="160" height="124" as="geometry" />
+          <mxGeometry x="40" y="80" width="190" height="139" as="geometry" />
         </mxCell>
-        <mxCell id="main_a" value="- scanner : Scanner&lt;br&gt;- service : BengkelService" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="main">
-          <mxGeometry x="0" y="25" width="160" height="38" as="geometry" />
+        <mxCell id="main_a" value="- scanner : Scanner&lt;br&gt;- service : BengkelService&lt;br&gt;- prologBridge : PrologBridge" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="main">
+          <mxGeometry x="0" y="25" width="190" height="53" as="geometry" />
         </mxCell>
         <mxCell id="main_l" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="main">
-          <mxGeometry x="0" y="63" width="160" height="8" as="geometry" />
+          <mxGeometry x="0" y="78" width="190" height="8" as="geometry" />
         </mxCell>
         <mxCell id="main_m" value="+ main(args : String[]) : void&lt;br&gt;- tampilkanMenu() : void&lt;br&gt;- bacaPilihanAngka() : int" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="main">
-          <mxGeometry x="0" y="71" width="160" height="53" as="geometry" />
+          <mxGeometry x="0" y="86" width="190" height="53" as="geometry" />
         </mxCell>
         <mxCell id="svc" value="&lt;b&gt;BengkelService&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=25;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;spacingTop=3;" vertex="1" parent="1">
-          <mxGeometry x="330" y="60" width="380" height="214" as="geometry" />
+          <mxGeometry x="330" y="60" width="430" height="229" as="geometry" />
         </mxCell>
         <mxCell id="svc_a" value="- daftarTiket : Map&amp;lt;String, TiketServis&amp;gt;&lt;br&gt;- inventori : Map&amp;lt;String, KomponenHardware&amp;gt;&lt;br&gt;- penghitungTiket : int" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="svc">
-          <mxGeometry x="0" y="25" width="380" height="53" as="geometry" />
+          <mxGeometry x="0" y="25" width="430" height="53" as="geometry" />
         </mxCell>
         <mxCell id="svc_l" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="svc">
-          <mxGeometry x="0" y="78" width="380" height="8" as="geometry" />
+          <mxGeometry x="0" y="78" width="430" height="8" as="geometry" />
         </mxCell>
-        <mxCell id="svc_m" value="+ muatDataAwal() : void&lt;br&gt;+ buatTiket(nama : String, gejala : String, estimasiHari : int) : TiketServis&lt;br&gt;+ ubahStatus(idTiket : String, tujuan : StatusTiket) : void&lt;br&gt;+ pakaiSparepart(idTiket : String, kode : String, jumlah : int) : void&lt;br&gt;+ cariTiketOverdue(hariIni : LocalDate) : List&amp;lt;TiketServis&amp;gt;&lt;br&gt;+ cariStokKritis() : List&amp;lt;KomponenHardware&amp;gt;&lt;br&gt;+ hitungTiketPerStatus() : Map&amp;lt;StatusTiket, Long&amp;gt;&lt;br&gt;- &amp;lt;T&amp;gt; cariAtauGagal(data : Map&amp;lt;String, T&amp;gt;, id : String) : T" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="svc">
-          <mxGeometry x="0" y="86" width="380" height="128" as="geometry" />
+        <mxCell id="svc_m" value="+ muatDataAwal() : void&lt;br&gt;+ buatTiket(nama : String, gejala : String, estimasiHari : int) : TiketServis&lt;br&gt;+ ubahStatus(idTiket : String, tujuan : StatusTiket) : void&lt;br&gt;+ ubahStatus(idTiket : String, tujuan : StatusTiket, akar : String) : void&lt;br&gt;+ pakaiSparepart(idTiket : String, kode : String, jumlah : int) : void&lt;br&gt;+ cariTiketOverdue(hariIni : LocalDate) : List&amp;lt;TiketServis&amp;gt;&lt;br&gt;+ cariStokKritis() : List&amp;lt;KomponenHardware&amp;gt;&lt;br&gt;+ hitungTiketPerStatus() : Map&amp;lt;StatusTiket, Long&amp;gt;&lt;br&gt;- &amp;lt;T&amp;gt; cariAtauGagal(data : Map&amp;lt;String, T&amp;gt;, id : String) : T" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="svc">
+          <mxGeometry x="0" y="86" width="430" height="143" as="geometry" />
         </mxCell>
         <mxCell id="status" value="&lt;i&gt;«enumeration»&lt;/i&gt;&lt;br&gt;&lt;b&gt;StatusTiket&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;spacingTop=3;" vertex="1" parent="1">
           <mxGeometry x="1000" y="60" width="260" height="169" as="geometry" />
@@ -66,7 +66,7 @@
           <mxGeometry x="0" y="131" width="200" height="98" as="geometry" />
         </mxCell>
         <mxCell id="tiket" value="&lt;b&gt;TiketServis&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=25;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;spacingTop=3;" vertex="1" parent="1">
-          <mxGeometry x="600" y="500" width="340" height="319" as="geometry" />
+          <mxGeometry x="600" y="500" width="340" height="349" as="geometry" />
         </mxCell>
         <mxCell id="tiket_a" value="- idTiket : String&lt;br&gt;- namaPelanggan : String&lt;br&gt;- gejala : String&lt;br&gt;- akarKerusakan : String&lt;br&gt;- status : StatusTiket&lt;br&gt;- tanggalMasuk : LocalDate&lt;br&gt;- batasWaktu : LocalDate&lt;br&gt;- tanggalSelesai : LocalDate&lt;br&gt;- segelUtuh : boolean&lt;br&gt;- komponenTerpakai : List&amp;lt;KomponenHardware&amp;gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="tiket">
           <mxGeometry x="0" y="25" width="340" height="158" as="geometry" />
@@ -74,20 +74,20 @@
         <mxCell id="tiket_l" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="tiket">
           <mxGeometry x="0" y="183" width="340" height="8" as="geometry" />
         </mxCell>
-        <mxCell id="tiket_m" value="+ majukanStatus(tujuan : StatusTiket) : void&lt;br&gt;+ catatAkarKerusakan(akar : String) : void&lt;br&gt;+ tambahKomponen(k : KomponenHardware, jumlah : int) : void&lt;br&gt;+ isOverdue(hariIni : LocalDate) : boolean&lt;br&gt;+ isAktif() : boolean&lt;br&gt;+ hitungTotalBiaya() : double&lt;br&gt;+ getTanggalMulaiGaransi() : LocalDate&lt;br&gt;+ isSegelUtuh() : boolean" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="tiket">
-          <mxGeometry x="0" y="191" width="340" height="128" as="geometry" />
+        <mxCell id="tiket_m" value="+ majukanStatus(tujuan : StatusTiket) : void&lt;br&gt;+ catatAkarKerusakan(akar : String) : void&lt;br&gt;+ tambahKomponen(k : KomponenHardware, jumlah : int) : void&lt;br&gt;+ isOverdue(hariIni : LocalDate) : boolean&lt;br&gt;+ isAktif() : boolean&lt;br&gt;+ hitungTotalBiaya() : double&lt;br&gt;+ getTanggalMulaiGaransi() : LocalDate&lt;br&gt;+ isSegelUtuh() : boolean&lt;br&gt;+ hitungHariTerlambat(hariIni : LocalDate) : long&lt;br&gt;&lt;u&gt;+ buatDataSeed(...) : TiketServis&lt;/u&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="tiket">
+          <mxGeometry x="0" y="191" width="340" height="158" as="geometry" />
         </mxCell>
         <mxCell id="warr" value="&lt;i&gt;«interface»&lt;/i&gt;&lt;br&gt;&lt;b&gt;&lt;i&gt;WarrantyEligible&lt;/i&gt;&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;spacingTop=3;" vertex="1" parent="1">
-          <mxGeometry x="1050" y="500" width="350" height="124" as="geometry" />
+          <mxGeometry x="1050" y="500" width="420" height="139" as="geometry" />
         </mxCell>
         <mxCell id="warr_a" value="&lt;u&gt;+ BATAS_GARANSI_HARI : int = 30&lt;/u&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="warr">
-          <mxGeometry x="0" y="40" width="350" height="23" as="geometry" />
+          <mxGeometry x="0" y="40" width="420" height="23" as="geometry" />
         </mxCell>
         <mxCell id="warr_l" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="warr">
-          <mxGeometry x="0" y="63" width="350" height="8" as="geometry" />
+          <mxGeometry x="0" y="63" width="420" height="8" as="geometry" />
         </mxCell>
-        <mxCell id="warr_m" value="+ getTanggalMulaiGaransi() : LocalDate&lt;br&gt;+ isSegelUtuh() : boolean&lt;br&gt;+ isDalamMasaGaransi(tglKlaim : LocalDate) : boolean  {default}" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="warr">
-          <mxGeometry x="0" y="71" width="350" height="53" as="geometry" />
+        <mxCell id="warr_m" value="+ getTanggalMulaiGaransi() : LocalDate&lt;br&gt;+ isSegelUtuh() : boolean&lt;br&gt;+ isDalamMasaGaransi(tglKlaim : LocalDate) : boolean  {default}&lt;br&gt;+ hitungHariSejakMulaiGaransi(tglKlaim : LocalDate) : long  {default}" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="warr">
+          <mxGeometry x="0" y="71" width="420" height="68" as="geometry" />
         </mxCell>
         <mxCell id="ex2" value="&lt;i&gt;«exception» extends Exception&lt;/i&gt;&lt;br&gt;&lt;b&gt;InvalidTicketFlowException&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;spacingTop=3;" vertex="1" parent="1">
           <mxGeometry x="1050" y="700" width="170" height="109" as="geometry" />
@@ -137,22 +137,34 @@
         <mxCell id="peny_m" value="+ hitungBiayaPasang() : double&lt;br&gt;+ getRingkasanSpesifikasi() : String" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="peny">
           <mxGeometry x="0" y="56" width="200" height="38" as="geometry" />
         </mxCell>
+        <mxCell id="bridge" value="&lt;b&gt;PrologBridge&lt;/b&gt;" style="swimlane;html=1;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=25;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;spacingTop=3;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="275" width="430" height="164" as="geometry" />
+        </mxCell>
+        <mxCell id="bridge_a" value="- pathKnowledgeBase : Path&lt;br&gt;- swiplExecutable : String" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="bridge">
+          <mxGeometry x="0" y="25" width="430" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="bridge_l" value="" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#000000;" vertex="1" parent="bridge">
+          <mxGeometry x="0" y="63" width="430" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="bridge_m" value="+ diagnosisAkar(gejala : String) : List&amp;lt;String&amp;gt;&lt;br&gt;+ rekomendasiSparepart(akar : String) : Map&amp;lt;String, String&amp;gt;&lt;br&gt;+ cekPenyebabBerantai(akar : String, gejala : String) : boolean&lt;br&gt;+ cekKelayakanGaransi(tiket : TiketServis, tglKlaim : LocalDate) : boolean" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontFamily=Times New Roman;fontSize=12;fontColor=#000000;" vertex="1" parent="bridge">
+          <mxGeometry x="0" y="71" width="430" height="93" as="geometry" />
+        </mxCell>
         <mxCell id="c3" value="&lt;b&gt;UML Class Diagram — Sistem Manajemen Antrean Servis Laptop (Modul Java)&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Times New Roman;fontSize=16;fontColor=#000000;spacing=2;" vertex="1" parent="1">
-          <mxGeometry x="40" y="12" width="1300" height="30" as="geometry" />
+          <mxGeometry x="40" y="8" width="1300" height="28" as="geometry" />
         </mxCell>
         <mxCell id="c4" value="" style="html=1;rounded=0;endArrow=open;endFill=0;endSize=10;startArrow=none;strokeColor=#000000;strokeWidth=1;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.3832;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="main" target="svc">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="c5" value="menggunakan" style="text;html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Times New Roman;fontSize=11;fontColor=#000000;spacing=2;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1">
-          <mxGeometry x="205" y="120" width="120" height="18" as="geometry" />
+          <mxGeometry x="235" y="126" width="90" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="c6" value="" style="html=1;rounded=0;endArrow=none;startArrow=diamondThin;startFill=1;startSize=16;strokeColor=#000000;strokeWidth=1;exitX=0.9211;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.2353;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="svc" target="tiket">
+        <mxCell id="c6" value="" style="html=1;rounded=0;endArrow=none;startArrow=diamondThin;startFill=1;startSize=16;strokeColor=#000000;strokeWidth=1;exitX=0.8140;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.2353;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="svc" target="tiket">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="c7" value="daftarTiket 0..*" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Times New Roman;fontSize=11;fontColor=#000000;spacing=2;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1">
           <mxGeometry x="686" y="380" width="130" height="18" as="geometry" />
         </mxCell>
-        <mxCell id="c8" value="" style="html=1;rounded=0;endArrow=none;startArrow=diamondThin;startFill=1;startSize=16;strokeColor=#000000;strokeWidth=1;exitX=0.1316;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.7500;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="svc" target="komp">
+        <mxCell id="c8" value="" style="html=1;rounded=0;endArrow=none;startArrow=diamondThin;startFill=1;startSize=16;strokeColor=#000000;strokeWidth=1;exitX=0.1163;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.7500;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="svc" target="komp">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
               <mxPoint x="380" y="500" />
@@ -296,6 +308,27 @@
         </mxCell>
         <mxCell id="c36" value="&lt;i&gt;Huruf miring = abstract; garis bawah = static; getter/setter standar tidak ditampilkan.&lt;/i&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Times New Roman;fontSize=11;fontColor=#000000;spacing=2;" vertex="1" parent="1">
           <mxGeometry x="1010" y="1032" width="480" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" value="" style="html=1;rounded=0;endArrow=open;endFill=0;endSize=10;startArrow=none;strokeColor=#000000;strokeWidth=1;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.7442;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="main" target="bridge">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="135" y="46" />
+              <mxPoint x="1340" y="46" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c38" value="menggunakan" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Times New Roman;fontSize=11;fontColor=#000000;spacing=2;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="1346" y="145" width="90" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" value="" style="html=1;rounded=0;endArrow=open;endFill=0;endSize=10;startArrow=none;strokeColor=#000000;strokeWidth=1;dashed=1;dashPattern=6 4;exitX=0.0000;exitY=0.7927;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.9559;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="bridge" target="tiket">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="925" y="405" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c40" value="«uses»" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=middle;fontFamily=Times New Roman;fontSize=11;fontColor=#000000;spacing=2;labelBackgroundColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="930" y="432" width="60" height="18" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
