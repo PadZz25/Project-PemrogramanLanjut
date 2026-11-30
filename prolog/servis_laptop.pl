@@ -31,3 +31,23 @@ keluhan(t001, mati_total).
 klaim_garansi(t003, debu_menumpuk, 12, utuh).
 klaim_garansi(t004, tumpahan_cairan, 20, utuh).
 klaim_garansi(t005, lonjakan_listrik, 45, utuh).
+
+akar_masalah(X) :-
+    menyebabkan(X, _),
+    \+ menyebabkan(_, X).
+
+% List Visited memutus siklus overheat agar penelusuran mundur tidak infinite loop.
+penyebab_berantai(X, Y) :-
+    telusur(X, Y, [Y]).
+
+telusur(X, Y, _) :-
+    menyebabkan(X, Y).
+telusur(X, Y, Visited) :-
+    menyebabkan(Z, Y),
+    \+ member(Z, Visited),
+    telusur(X, Z, [Z|Visited]).
+
+diagnosis_akar(Gejala, Akar) :-
+    gejala(Gejala),
+    penyebab_berantai(Akar, Gejala),
+    akar_masalah(Akar).
