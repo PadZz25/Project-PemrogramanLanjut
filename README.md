@@ -172,6 +172,41 @@ Hasil terakhir (1 Desember 2026): **Java 10/10 lulus, Prolog 9/9 lulus** (plunit
 
 ---
 
+## Diagram rancangan
+
+File sumber `.drawio` dan gambar `.png` ada di [`docs/diagrams/`](docs/diagrams/).
+
+### UML Class Diagram (Java)
+
+Struktur class modul Java dan relasinya:
+- class `KomponenHardware` (abstract) beserta 3 subclass-nya;
+- class `TiketServis`, yang mengimplementasikan interface `WarrantyEligible`;
+- komposisi di `BengkelService`;
+- dependensi exception (*throws*);
+- `PrologBridge`.
+
+![UML Class Diagram – Sistem Manajemen Antrean Servis Laptop](docs/diagrams/UML_Class_Diagram_Servis_Laptop.png)
+
+### Graf Rantai Kerusakan (Prolog R1–R3)
+
+Graf fakta `menyebabkan/2` dari akar masalah ke gejala, yaitu jalur yang ditelusuri mundur oleh rekursi R2 dan backtracking R3. Garis biru menandai siklus `overheat` yang diputus oleh list `Visited`.
+
+![Graf Rantai Kerusakan – menyebabkan/2, rekursi R2, backtracking R3](docs/diagrams/Graf_Rantai_Kerusakan_Prolog.png)
+
+### Peta Penalaran Garansi (Prolog R4)
+
+Alur pembuktian `?- layak_garansi(t003).` diperiksa melalui 4 syarat secara berurutan:
+1. fakta klaim;
+2. batas 30 hari;
+3. segel utuh;
+4. bukan kelalaian pengguna.
+
+Diagram ini juga menunjukkan pembanding untuk t004 dan t005, yang hasilnya false.
+
+![Peta Penalaran Rule R4 layak_garansi](docs/diagrams/Peta_Penalaran_Rule_Garansi_Prolog.png)
+
+---
+
 ## Konvensi ID Java–Prolog
 
 | Data | Java | Prolog | Aturan |
