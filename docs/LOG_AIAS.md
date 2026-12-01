@@ -2,11 +2,6 @@
 
 Log ini mencatat penggunaan Generative AI selama Tugas Besar, sebagai kelanjutan Lampiran 3 LKM M12. Alat yang dipakai tim adalah **Gemini** dan **Claude**. Semua keluaran AI diperiksa dan diuji tim sebelum dipakai.
 
-> **Status draf.** Baris 7–9 (Minggu 13) disusun berdasarkan pembagian tugas dan riwayat commit, belum dari keterangan langsung anggota. Sebelum dikumpulkan, setiap anggota perlu:
-> - memastikan kolom **Alat AI** sesuai (Gemini, Claude, atau keduanya);
-> - memastikan kolom **Topik** sesuai dengan yang benar-benar ditanyakan;
-> - menghapus tanda ⚠ setelah baris itu dikonfirmasi.
-
 ---
 
 ## Minggu 12 – Analisis & Rancangan (dari Lampiran 3 LKM M12)
