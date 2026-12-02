@@ -83,12 +83,12 @@ java -cp out Main
 Saat program dimulai, seed data dimuat otomatis: tiket **T001–T005** dan sparepart **SP01–SP04**. Tanggal pada seed dihitung relatif terhadap hari ini, jadi skenario overdue dan garansi tetap sama kapan pun program dijalankan.
 
 ```
-1. Buat tiket servis baru (J1)
+1. Buat tiket servis baru
 2. Lihat daftar tiket
-3. Perbarui status tiket (J2)
-4. Pakai sparepart pada tiket (J3)
+3. Perbarui status tiket
+4. Pakai sparepart pada tiket
 5. Lihat stok sparepart
-6. Laporan overdue & stok kritis (J4)
+6. Laporan overdue & stok kritis
 7. Diagnosis akar kerusakan via Prolog
 8. Cek kelayakan klaim garansi via Prolog
 0. Keluar

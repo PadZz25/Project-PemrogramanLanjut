@@ -87,12 +87,12 @@ public class Main {
         System.out.println("=========================================================");
         System.out.println("  SISTEM MANAJEMEN ANTREAN SERVIS LAPTOP (JAVA + PROLOG)");
         System.out.println("=========================================================");
-        System.out.println("1. Buat tiket servis baru (J1)");
+        System.out.println("1. Buat tiket servis baru");
         System.out.println("2. Lihat daftar tiket");
-        System.out.println("3. Perbarui status tiket (J2)");
-        System.out.println("4. Pakai sparepart pada tiket (J3)");
+        System.out.println("3. Perbarui status tiket");
+        System.out.println("4. Pakai sparepart pada tiket");
         System.out.println("5. Lihat stok sparepart");
-        System.out.println("6. Laporan overdue & stok kritis (J4)");
+        System.out.println("6. Laporan overdue & stok kritis");
         System.out.println("7. Diagnosis akar kerusakan via Prolog");
         System.out.println("8. Cek kelayakan klaim garansi via Prolog");
         System.out.println("0. Keluar");
@@ -129,7 +129,7 @@ public class Main {
     }
 
     private void handleBuatTiket() {
-        System.out.println("\n--- Buat Tiket Servis Baru (J1) ---");
+        System.out.println("\n--- Buat Tiket Servis Baru ---");
         System.out.print("Nama pelanggan: ");
         String nama = scanner.nextLine();
 
@@ -169,7 +169,7 @@ public class Main {
     }
 
     private void handleUbahStatus() throws InvalidTicketFlowException {
-        System.out.println("\n--- Perbarui Status Tiket (J2) ---");
+        System.out.println("\n--- Perbarui Status Tiket ---");
         System.out.print("ID tiket (mis. T001): ");
         String idTiket = scanner.nextLine();
 
@@ -221,7 +221,7 @@ public class Main {
     }
 
     private void handlePakaiSparepart() throws SparepartOutOfStockException {
-        System.out.println("\n--- Pakai Sparepart pada Tiket (J3) ---");
+        System.out.println("\n--- Pakai Sparepart pada Tiket ---");
         System.out.print("ID tiket (harus berstatus PERBAIKAN): ");
         String idTiket = scanner.nextLine();
 
@@ -262,7 +262,7 @@ public class Main {
 
     private void handleLaporanOperasional() {
         LocalDate hariIni = LocalDate.now();
-        System.out.println("\n--- Laporan Pemantauan Operasional (J4) | Tanggal: " + hariIni + " ---");
+        System.out.println("\n--- Laporan Pemantauan Operasional | Tanggal: " + hariIni + " ---");
 
         // 1. Tiket overdue
         List<TiketServis> overdue = service.cariTiketOverdue(hariIni);
@@ -360,7 +360,7 @@ public class Main {
 
         Map<String, String> rekomendasi = prologBridge.rekomendasiSparepart(akarDipilih);
         if (rekomendasi.isEmpty()) {
-            System.out.println("Tidak ada rekomendasi sparepart tercatat untuk akar '" + akarDipilih + "'.");
+            System.out.println("Tidak ada sparepart pengganti standar untuk akar '" + akarDipilih + "' (perlu pemeriksaan/perbaikan fisik langsung oleh teknisi).");
             return;
         }
 
