@@ -165,7 +165,14 @@ public class Main {
             if (t.isOverdue(hariIni)) {
                 infoTambahan = " [OVERDUE " + t.hitungHariTerlambat(hariIni) + " hari]";
             } else if (t.getStatus() == StatusTiket.SELESAI) {
-                String statusGaransi = t.isDalamMasaGaransi(hariIni) ? "Masa Garansi Aktif" : "Masa Garansi Habis";
+                String statusGaransi;
+                if (!t.isDalamMasaGaransi(hariIni)) {
+                    statusGaransi = "Masa Garansi Habis";
+                } else if (!t.isSegelUtuh()) {
+                    statusGaransi = "Garansi Gugur (segel rusak)";
+                } else {
+                    statusGaransi = "Masa Garansi Aktif";
+                }
                 infoTambahan = " [" + statusGaransi + ", Segel: " + (t.isSegelUtuh() ? "utuh" : "rusak") + "]";
             }
             System.out.println("- " + t + infoTambahan);
