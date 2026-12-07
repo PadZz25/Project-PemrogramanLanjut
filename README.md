@@ -45,13 +45,14 @@ Project-PemrogramanLanjut/
 │   │       ├── SparepartOutOfStockException.java
 │   │       └── InvalidTicketFlowException.java
 │   └── test/
-│       └── UjiBengkelService.java        # uji otomatis JU-01 s.d. JU-10
+│       └── UjiBengkelService.java        # uji otomatis JU-01 s.d. JU-14
 ├── prolog/
 │   ├── servis_laptop.pl                  # knowledge base: 22 fakta + rule R1–R4
-│   └── uji_servis_laptop.pl              # uji plunit PU-01 s.d. PU-09 + Stage 5
+│   └── uji_servis_laptop.pl              # uji plunit PU-01 s.d. PU-09 + Stage 5 + regresi M15
 └── docs/
     ├── diagrams/                         # UML, peta penalaran, graf rantai kerusakan
     ├── screenshots/                      # bukti uji Java dan Prolog
+    ├── CATATAN_REVISI_M15.md             # evaluasi & tindak lanjut review Kelompok 7 (M14->M15)
     ├── LAPORAN_HASIL_UJI.md
     ├── LOG_AIAS.md
     └── REVIEW_SILANG_PERAN1.md
@@ -91,6 +92,8 @@ Saat program dimulai, seed data dimuat otomatis: tiket **T001–T005** dan spare
 6. Laporan overdue & stok kritis
 7. Diagnosis akar kerusakan via Prolog
 8. Cek kelayakan klaim garansi via Prolog
+9. Restock stok sparepart
+10. Tandai segel garansi tiket rusak
 0. Keluar
 ```
 
@@ -136,15 +139,15 @@ Contoh query (tekan `;` untuk melihat solusi berikutnya):
 ## Cara menjalankan pengujian
 
 ```bash
-# Uji Java JU-01 s.d. JU-10 (tanpa library tambahan)
-javac -d out -sourcepath java/src java/test/UjiBengkelService.java
+# Uji Java JU-01 s.d. JU-14 (tanpa library tambahan)
+javac -encoding UTF-8 -d out -sourcepath java/src java/test/UjiBengkelService.java
 java -cp out UjiBengkelService
 
-# Uji Prolog PU-01 s.d. PU-09 + Stage 5 (plunit)
+# Uji Prolog PU-01 s.d. PU-09 + Stage 5 + regresi M15 (plunit)
 swipl -s prolog/uji_servis_laptop.pl -g run_tests -t halt
 ```
 
-Hasil terakhir (1 Desember 2026): **Java 10/10 lulus, Prolog 9/9 lulus** (plunit 10/10). Rinciannya ada di [`docs/LAPORAN_HASIL_UJI.md`](docs/LAPORAN_HASIL_UJI.md), dan buktinya ada di [`docs/screenshots/`](docs/screenshots/).
+Hasil pengujian final Pertemuan 15 (7 Desember 2026): **Java 14/14 lulus, Prolog plunit 14/14 lulus**. Rinciannya ada di [`docs/LAPORAN_HASIL_UJI.md`](docs/LAPORAN_HASIL_UJI.md), catatan perubahan pasca code review Kelompok 7 ada di [`docs/CATATAN_REVISI_M15.md`](docs/CATATAN_REVISI_M15.md), dan bukti tangkapan layar ada di [`docs/screenshots/`](docs/screenshots/).
 
 > Jika perintah di-paste ke CMD, pastikan tetap satu baris. Perintah yang terpotong ke baris baru akan membuat javac hanya meng-compile sebagian file.
 
@@ -157,18 +160,19 @@ Hasil terakhir (1 Desember 2026): **Java 10/10 lulus, Prolog 9/9 lulus** (plunit
 | ID | Fitur | Aturan |
 |----|-------|--------|
 | J1 | Membuat tiket servis | Gejala harus `mati_total` atau `overheat`, estimasi minimal 1 hari. ID berurutan (T006, T007, …), status awal ANTRE. |
-| J2 | Memperbarui status | Hanya boleh maju satu langkah: ANTRE → DIAGNOSIS → PERBAIKAN → TESTING → SELESAI. Akar kerusakan wajib diisi saat menuju PERBAIKAN. |
+| J2 | Memperbarui status | Hanya boleh maju satu langkah: ANTRE → DIAGNOSIS → PERBAIKAN → TESTING → SELESAI. Akar kerusakan wajib terdaftar untuk gejala tiket saat menuju PERBAIKAN. |
 | J3 | Memakai sparepart | Hanya pada tiket berstatus PERBAIKAN dan bila stok cukup. Jika gagal, stok dan riwayat tidak berubah. |
 | J4 | Laporan pemantauan | Tiket overdue, sparepart stok kritis (≤ 2), dan jumlah tiket per status (Stream API). |
+| J5 | Restock & audit segel *(M15)* | Menu 9 menambah kembali stok sparepart (`tambahStok`); Menu 10 menandai segel tiket SELESAI sebagai rusak (`rusakkanSegel`) untuk pengujian penuh syarat garansi R4. |
 
 **Prolog**
 
 | Rule | Fungsi |
 |------|--------|
 | R1 `akar_masalah/1` | Mengenali akar masalah sejati (tidak dipicu gangguan lain). |
-| R2 `penyebab_berantai/2` | Menelusuri sebab-akibat secara rekursif; list Visited mencegah infinite loop pada siklus overheat. |
+| R2 `penyebab_berantai/2` | Menelusuri sebab-akibat secara rekursif; list `Visited` pada base case maupun recursive case mencegah infinite loop, refleksivitas siklus, dan solusi duplikat. |
 | R3 `diagnosis_akar/2` | Checklist semua kemungkinan akar kerusakan dari satu gejala (backtracking). |
-| R4 `layak_garansi/1` | Klaim layak bila ≤ 30 hari, segel utuh, dan akar bukan kelalaian pengguna. |
+| R4 `layak_garansi/1` & `cek_layak_garansi/3` | Klaim layak bila akar terdaftar sebagai `akar_masalah`, 0 ≤ hari ≤ 30, segel utuh, dan akar bukan kelalaian pengguna. |
 
 ---
 

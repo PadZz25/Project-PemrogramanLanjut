@@ -2,7 +2,6 @@ package service;
 
 import model.StatusTiket;
 import model.TiketServis;
-import model.WarrantyEligible;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -129,27 +128,14 @@ public class PrologBridge {
             return false;
         }
 
-        String idAtom = validasiAtom(tiket.getIdTiket(), "ID tiket");
         String akarAtom = validasiAtom(tiket.getAkarKerusakan(), "Kode akar kerusakan");
         String segelAtom = tiket.isSegelUtuh() ? "utuh" : "rusak";
 
-        // Jika fakta tiket dengan data identik sudah ada di KB, evaluasi langsung layak_garansi/1.
-        // Jika belum (tiket baru dari sesi CLI atau hari berbeda), perbarui sementara via retractall+assertz
-        // lalu evaluasi layak_garansi/1; bila klaim_garansi/4 belum dideklarasikan dynamic, tetap gunakan
-        // fakta kelalaian_pengguna/1 dari KB secara aman.
+        // Memanggil predikat cek_layak_garansi/3 di Prolog sebagai Single Source of Truth aturan R4
+        // tanpa retractall/assertz maupun duplikasi syarat garansi di kode Java.
         String goal = String.format(
-                "(klaim_garansi(%s, %s, %d, %s) -> "
-                        + "(layak_garansi(%s) -> writeln(true) ; writeln(false)) ; "
-                        + "catch((retractall(klaim_garansi(%s, _, _, _)), "
-                        + "assertz(klaim_garansi(%s, %s, %d, %s)), "
-                        + "(layak_garansi(%s) -> writeln(true) ; writeln(false))), _, "
-                        + "((%d >= 0, %d =< %d, %s == utuh, \\+ kelalaian_pengguna(%s)) -> writeln(true) ; writeln(false))))",
-                idAtom, akarAtom, hari, segelAtom,
-                idAtom,
-                idAtom,
-                idAtom, akarAtom, hari, segelAtom,
-                idAtom,
-                hari, hari, WarrantyEligible.BATAS_GARANSI_HARI, segelAtom, akarAtom);
+                "(cek_layak_garansi(%s, %d, %s) -> writeln(true) ; writeln(false))",
+                akarAtom, hari, segelAtom);
 
         List<String> baris = jalankanQuery(goal);
         return !baris.isEmpty() && "true".equalsIgnoreCase(baris.get(0).trim());

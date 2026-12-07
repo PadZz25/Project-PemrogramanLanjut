@@ -19,7 +19,7 @@ import java.util.Scanner;
  */
 public class Main {
     private static final int MENU_MIN = 0;
-    private static final int MENU_MAX = 8;
+    private static final int MENU_MAX = 10;
 
     private final Scanner scanner;
     private final BengkelService service;
@@ -32,10 +32,10 @@ public class Main {
     }
 
     public static void main(String[] args) {
-        BengkelService service = new BengkelService();
+        PrologBridge prologBridge = new PrologBridge();
+        BengkelService service = new BengkelService(prologBridge);
         service.muatDataAwal();
 
-        PrologBridge prologBridge = new PrologBridge();
         try (Scanner scanner = new Scanner(System.in)) {
             Main app = new Main(scanner, service, prologBridge);
             app.jalankan();
@@ -66,6 +66,8 @@ public class Main {
                     case 6 -> handleLaporanOperasional();
                     case 7 -> handleDiagnosisProlog();
                     case 8 -> handleCekGaransiProlog();
+                    case 9 -> handleRestockSparepart();
+                    case 10 -> handleTandaiSegelRusak();
                     case 0 -> {
                         System.out.println("Terima kasih. Program selesai.");
                         berjalan = false;
@@ -95,6 +97,8 @@ public class Main {
         System.out.println("6. Laporan overdue & stok kritis");
         System.out.println("7. Diagnosis akar kerusakan via Prolog");
         System.out.println("8. Cek kelayakan klaim garansi via Prolog");
+        System.out.println("9. Restock stok sparepart");
+        System.out.println("10. Tandai segel garansi tiket rusak");
         System.out.println("0. Keluar");
         System.out.printf("Pilih menu (%d-%d): ", MENU_MIN, MENU_MAX);
     }
@@ -209,14 +213,10 @@ public class Main {
     }
 
     private void tampilkanChecklistPrologOpsional(String gejala) {
-        try {
-            List<String> akarList = prologBridge.diagnosisAkar(gejala);
-            if (!akarList.isEmpty()) {
-                System.out.println("Checklist akar kerusakan dari Prolog untuk '" + gejala + "': "
-                        + String.join(", ", akarList));
-            }
-        } catch (IllegalStateException ignored) {
-            // Prolog belum siap; teknisi tetap dapat mengisi akar kerusakan secara manual
+        List<String> akarList = service.daftarAkarSahUntukGejala(gejala);
+        if (!akarList.isEmpty()) {
+            System.out.println("Pilihan akar kerusakan yang sah untuk '" + gejala + "': "
+                    + String.join(", ", akarList));
         }
     }
 
@@ -397,5 +397,35 @@ public class Main {
                 : "HABIS (> " + WarrantyEligible.BATAS_GARANSI_HARI + " hari)"));
         System.out.println("  - Kondisi segel      : " + (tiket.isSegelUtuh() ? "utuh" : "rusak"));
         System.out.println("  - Keputusan Prolog   : " + (layakProlog ? "LAYAK GARANSI (true)" : "TIDAK LAYAK GARANSI (false)"));
+    }
+
+    private void handleRestockSparepart() {
+        System.out.println("\n--- Restock Stok Sparepart ---");
+        System.out.print("Kode sparepart (mis. SP03): ");
+        String kode = scanner.nextLine();
+
+        int jumlahTambah = bacaBilanganBulat("Jumlah penambahan stok (>= 1): ");
+
+        KomponenHardware komponen = service.restockSparepart(kode, jumlahTambah);
+        String labelKritis = komponen.isStokKritis() ? " [KRITIS]" : "";
+        System.out.printf(
+                "BERHASIL: Stok %s (%s) ditambah %d unit. Stok sekarang: %d%s.%n",
+                komponen.getKode(),
+                komponen.getNama(),
+                jumlahTambah,
+                komponen.getStok(),
+                labelKritis);
+    }
+
+    private void handleTandaiSegelRusak() {
+        System.out.println("\n--- Tandai Segel Garansi Tiket Rusak ---");
+        System.out.print("ID tiket yang sudah SELESAI (mis. T003): ");
+        String idTiket = scanner.nextLine();
+
+        TiketServis tiket = service.tandaiSegelRusak(idTiket);
+        System.out.printf(
+                "BERHASIL: Segel garansi pada tiket %s (%s) ditandai RUSAK.%n",
+                tiket.getIdTiket(),
+                tiket.getNamaPelanggan());
     }
 }

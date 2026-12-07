@@ -120,7 +120,7 @@ Knowledge base berisi tepat 22 fakta sesuai rancangan:
 
 **Gejala dan akar kerusakan**
 - [x] Java hanya menerima gejala `mati_total` dan `overheat` (`GEJALA_VALID` = isi `gejala/1`)
-- [ ] Akar kerusakan: namanya sudah identik di kedua modul, tetapi menu 3 menerima akar apa pun asal berformat snake_case. Contoh: "asal_ketik" diterima. Padahal menurut Stage 5, Java hanya boleh menerima akar hasil query R3 (lihat temuan No. 2).
+- [x] Akar kerusakan: namanya sudah identik di kedua modul, dan sejak penyempurnaan M15 (F01) Menu 3 menolak akar yang tidak termasuk hasil `diagnosis_akar/2` untuk gejala tiket tersebut (dengan daftar fallback sinkron bila SWI-Prolog sedang tidak aktif).
 
 **Data garansi**
 - [x] Batas 30 hari sama: `WarrantyEligible.BATAS_GARANSI_HARI = 30` dan `Hari =< 30` pada R4
@@ -143,5 +143,22 @@ Tidak ada uji yang gagal. Dua temuan berikut dilaporkan agar tim memutuskan sebe
 
 | No | Temuan | Dampak | Dilaporkan ke | Usulan | Status |
 |---|---|---|---|---|---|
-| 1 | Pesan JU-10 menjadi "Input harus berupa angka 0-8.", bukan "0–6" seperti di LKM | Tidak ada; rentang berubah karena menu 7–8 Prolog ditambahkan | Angga | Perbarui teks harapan JU-10 di LKM dan laporan menjadi 0–8 | Terbuka |
-| 2 | Menu 3 menerima akar kerusakan apa pun yang berformat snake_case (uji: "asal_ketik" diterima dan tercatat di T001) | Akar salah ketik bisa tersimpan, dan cek garansi menu 8 lalu menganggapnya bukan kelalaian | Angga | Saat menuju PERBAIKAN, tolak akar yang tidak ada di checklist `diagnosis_akar` (bila Prolog tersedia) atau di daftar akar yang dikenal | Terbuka |
+| 1 | Pesan JU-10 menyesuaikan rentang menu aktif (`0-10` pada versi final M15), bukan `0–6` seperti rancangan awal M12 | Tidak ada; rentang menyesuaikan penambahan menu integrasi Prolog (7–8) serta menu restock & segel rusak (9–10) | Angga | Didokumentasikan pada README, laporan uji, dan catatan revisi M15 | Selesai (M15) |
+| 2 | Menu 3 pada baseline M13 menerima akar kerusakan bebas berformat snake_case (contoh: `asal_ketik` atau `tumpahan_cairann`) | Salah ketik dapat tersimpan dan dianggap bukan kelalaian pada cek garansi | Angga & Fadly | Validasi akar terhadap `diagnosis_akar/2` (dengan fallback Java) serta cek `once(akar_masalah(Akar))` pada `cek_layak_garansi/3` | Selesai (M15 - F01) |
+
+---
+
+## 6. Uji Regresi Finalisasi Pertemuan 15 (Tindak Lanjut Review Kelompok 7)
+
+Setelah menerapkan masukan F01–F04 dari Kelompok 7 pada 7 Desember 2026, seluruh uji lama maupun uji regresi baru dijalankan ulang (**Java 14/14 lulus, Prolog plunit 14/14 lulus**):
+
+| ID Uji | Fokus Temuan | Skenario Uji | Hasil Aktual | Status |
+|---|---|---|---|---|
+| JU-11 | F01 (Java) | `ubahStatus("T006", PERBAIKAN, "tumpahan_cairann")` pada tiket `DIAGNOSIS` | Ditolak dengan `IllegalArgumentException` karena akar tidak terdaftar; status tetap `DIAGNOSIS` dan akar tetap `null` | Lulus |
+| JU-12 | F01 (Fallback) | `BengkelService(null)` tanpa `PrologBridge`: input `asal_ketik` vs `debu_menumpuk` | `asal_ketik` ditolak dan `debu_menumpuk` diterima menggunakan daftar fallback sinkron | Lulus |
+| JU-13 | F03 (Restock) | `restockSparepart("SP03", 3)` lalu uji nilai batas `restockSparepart("SP03", 0)` | Stok `SP03` naik `0 -> 3` (keluar dari stok kritis); input `0` ditolak dan stok tetap `3` | Lulus |
+| JU-14 | F03 & F04 | `T003` dicek garansi Prolog (`true`), lalu `tandaiSegelRusak("T003")`, lalu dicek ulang | Segel berubah menjadi `rusak` (menolak penandaan ulang & tiket belum `SELESAI`); keputusan `cek_layak_garansi/3` berubah `true -> false` | Lulus |
+| plunit #11 | F02 (Prolog) | `?- penyebab_berantai(overheat, overheat).` | `false` (tidak refleksif pada siklus `overheat`) | Lulus |
+| plunit #12 | F02 (Prolog) | `findall(true, penyebab_berantai(overheat, mati_total), H)` | `H == [true]` (tepat 1 solusi, bebas duplikat siklus) | Lulus |
+| plunit #13 | F01 & F04 | `?- cek_layak_garansi(tumpahan_cairann, 12, utuh).` | `false` (salah ketik ditolak karena bukan `akar_masalah`) | Lulus |
+| plunit #14 | F03 & F04 | `?- cek_layak_garansi(debu_menumpuk, 12, rusak).` | `false` (segel rusak ditolak rule R4) | Lulus |

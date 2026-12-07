@@ -46,4 +46,17 @@ test(stage5_keluhan_dan_sparepart) :-
     Hasil == [kipas_macet-sp02, ic_power_rusak-sp01],
     once(keluhan(t001, mati_total)).
 
+test(f02_anti_refleksif_siklus_overheat, [fail]) :-
+    penyebab_berantai(overheat, overheat).
+
+test(f02_tanpa_duplikat_siklus_overheat) :-
+    findall(true, penyebab_berantai(overheat, mati_total), Hasil),
+    Hasil == [true].
+
+test(f01_f04_tolak_akar_salah_ketik, [fail]) :-
+    cek_layak_garansi(tumpahan_cairann, 12, utuh).
+
+test(f03_f04_tolak_segel_rusak, [fail]) :-
+    cek_layak_garansi(debu_menumpuk, 12, rusak).
+
 :- end_tests(servis_laptop).
