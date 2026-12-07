@@ -36,12 +36,14 @@ akar_masalah(X) :-
     menyebabkan(X, _),
     \+ menyebabkan(_, X).
 
-% List Visited memutus siklus overheat agar penelusuran mundur tidak infinite loop.
+% List Visited memutus siklus overheat agar penelusuran mundur tidak infinite loop,
+% tidak refleksif (penyebab_berantai(overheat, overheat) = false), dan bebas solusi ganda.
 penyebab_berantai(X, Y) :-
     telusur(X, Y, [Y]).
 
-telusur(X, Y, _) :-
-    menyebabkan(X, Y).
+telusur(X, Y, Visited) :-
+    menyebabkan(X, Y),
+    \+ member(X, Visited).
 telusur(X, Y, Visited) :-
     menyebabkan(Z, Y),
     \+ member(Z, Visited),
@@ -52,10 +54,16 @@ diagnosis_akar(Gejala, Akar) :-
     penyebab_berantai(Akar, Gejala),
     akar_masalah(Akar).
 
-% Batas 30 hari disamakan dengan WarrantyEligible.BATAS_GARANSI_HARI di Java.
-layak_garansi(T) :-
-    klaim_garansi(T, Akar, Hari, Segel),
+% Predikat inti syarat garansi R4 (Single Source of Truth bagi layak_garansi/1 dan PrologBridge).
+% Memastikan Akar terdaftar sebagai akar_masalah/1 di KB agar input salah ketik tidak lolos garansi.
+cek_layak_garansi(Akar, Hari, Segel) :-
+    once(akar_masalah(Akar)),
     Hari >= 0,
     Hari =< 30,
     Segel == utuh,
     \+ kelalaian_pengguna(Akar).
+
+% Batas 30 hari disamakan dengan WarrantyEligible.BATAS_GARANSI_HARI di Java.
+layak_garansi(T) :-
+    klaim_garansi(T, Akar, Hari, Segel),
+    cek_layak_garansi(Akar, Hari, Segel).

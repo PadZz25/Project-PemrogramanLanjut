@@ -29,10 +29,22 @@ import java.util.stream.Collectors;
 public class BengkelService {
     public static final Set<String> GEJALA_VALID = Set.of("mati_total", "overheat");
     public static final Pattern FORMAT_ATOM_PROLOG = Pattern.compile("^[a-z][a-z0-9_]*$");
+    public static final Map<String, List<String>> AKAR_FALLBACK_PER_GEJALA = Map.of(
+            "mati_total", List.of("adaptor_putus", "lonjakan_listrik", "debu_menumpuk", "tumpahan_cairan"),
+            "overheat", List.of("debu_menumpuk"));
 
     private final Map<String, TiketServis> daftarTiket = new LinkedHashMap<>();
     private final Map<String, KomponenHardware> inventori = new LinkedHashMap<>();
+    private final PrologBridge prologBridge;
     private int penghitungTiket = 0;
+
+    public BengkelService() {
+        this(new PrologBridge());
+    }
+
+    public BengkelService(PrologBridge prologBridge) {
+        this.prologBridge = prologBridge;
+    }
 
     /**
      * Memuat data awal (seed) sparepart SP01-SP04 dan tiket T001-T005
@@ -151,7 +163,7 @@ public class BengkelService {
             throw new InvalidTicketFlowException(tiket.getStatus(), tujuan);
         }
 
-        // 2. Wajib isi akar kerusakan berformat atom Prolog valid saat berpindah ke PERBAIKAN
+        // 2. Wajib isi akar kerusakan yang terdaftar untuk gejala tiket saat berpindah ke PERBAIKAN
         String akarNormal = null;
         if (tujuan == StatusTiket.PERBAIKAN) {
             if (akarKerusakan == null || akarKerusakan.isBlank()) {
@@ -162,8 +174,13 @@ public class BengkelService {
             if (!FORMAT_ATOM_PROLOG.matcher(akarNormal).matches()) {
                 throw new IllegalArgumentException(
                         "Format kode akar kerusakan tidak valid: '" + akarKerusakan.trim()
-                                + "'. Gunakan format snake_case huruf kecil tanpa spasi "
-                                + "(contoh: debu_menumpuk, lonjakan_listrik, adaptor_putus, tumpahan_cairan, jatuh_fisik).");
+                                + "'. Gunakan format snake_case huruf kecil tanpa spasi.");
+            }
+            List<String> akarSah = daftarAkarSahUntukGejala(tiket.getGejala());
+            if (!akarSah.isEmpty() && !akarSah.contains(akarNormal)) {
+                throw new IllegalArgumentException(
+                        "Kode akar kerusakan '" + akarNormal + "' tidak terdaftar untuk gejala '"
+                                + tiket.getGejala() + "'. Pilihan yang sah: " + String.join(", ", akarSah) + ".");
             }
         }
 
@@ -172,6 +189,29 @@ public class BengkelService {
             tiket.catatAkarKerusakan(akarNormal);
         }
         tiket.majukanStatus(tujuan);
+    }
+
+    /**
+     * Mengambil daftar akar kerusakan yang sah untuk suatu gejala dari knowledge base Prolog
+     * melalui {@code diagnosis_akar/2}, atau memakai daftar fallback yang sinkron bila
+     * SWI-Prolog sedang tidak tersedia di lingkungan eksekusi.
+     */
+    public List<String> daftarAkarSahUntukGejala(String gejala) {
+        if (gejala == null || gejala.isBlank()) {
+            return List.of();
+        }
+        String gejalaNormal = gejala.trim().toLowerCase();
+        if (prologBridge != null) {
+            try {
+                List<String> dariProlog = prologBridge.diagnosisAkar(gejalaNormal);
+                if (!dariProlog.isEmpty()) {
+                    return dariProlog;
+                }
+            } catch (IllegalStateException ignored) {
+                // Fallback ke daftar akar sinkron di Java saat SWI-Prolog tidak tersedia
+            }
+        }
+        return AKAR_FALLBACK_PER_GEJALA.getOrDefault(gejalaNormal, List.of());
     }
 
     /**
@@ -198,6 +238,24 @@ public class BengkelService {
         // stok tetap utuh dan riwayat komponen tiket tidak disentuh.
         komponen.kurangiStok(jumlah);
         tiket.tambahKomponen(komponen, jumlah);
+    }
+
+    /**
+     * Fitur tambahan M15 (F03): Menambah kembali stok sparepart (restock).
+     */
+    public KomponenHardware restockSparepart(String kodeSparepart, int jumlahTambah) {
+        KomponenHardware komponen = cariAtauGagal(inventori, kodeSparepart, "Sparepart");
+        komponen.tambahStok(jumlahTambah);
+        return komponen;
+    }
+
+    /**
+     * Fitur tambahan M15 (F03): Menandai segel garansi pada tiket yang sudah SELESAI sebagai rusak.
+     */
+    public TiketServis tandaiSegelRusak(String idTiket) {
+        TiketServis tiket = cariAtauGagal(daftarTiket, idTiket, "Tiket");
+        tiket.rusakkanSegel();
+        return tiket;
     }
 
     /**

@@ -4,6 +4,7 @@ import model.KomponenHardware;
 import model.StatusTiket;
 import model.TiketServis;
 import service.BengkelService;
+import service.PrologBridge;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -13,7 +14,8 @@ import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 
 /**
- * Uji otomatis modul Java sesuai Lampiran 1 LKM M12 (JU-01 s.d. JU-10).
+ * Uji otomatis modul Java sesuai Lampiran 1 LKM M12 (JU-01 s.d. JU-10)
+ * beserta uji regresi penyempurnaan Pertemuan 15 (JU-11 s.d. JU-14).
  * Tidak memakai library tambahan (JUnit) agar bisa dijalankan cukup dengan JDK.
  *
  * Uji dijalankan berurutan pada satu objek BengkelService yang sama,
@@ -32,7 +34,7 @@ public class UjiBengkelService {
         service.muatDataAwal();
         LocalDate hariIni = LocalDate.now();
 
-        System.out.println("=== Uji Otomatis Java (JU-01 s.d. JU-10) | Tanggal: " + hariIni + " ===");
+        System.out.println("=== Uji Otomatis Java (JU-01 s.d. JU-14) | Tanggal: " + hariIni + " ===");
 
         // JU-01 (Positif): buat tiket Budi, mati_total, estimasi 3 hari
         jalankan("JU-01", "Buat tiket baru: Budi, mati_total, 3 hari", () -> {
@@ -134,8 +136,76 @@ public class UjiBengkelService {
             pastikan(keluaranCli.contains("Program selesai"), "CLI seharusnya kembali ke menu lalu bisa keluar normal");
             String baris = keluaranCli.lines()
                     .filter(l -> l.contains("Input harus berupa angka"))
-                    .findFirst().orElse("").replace("Pilih menu (0-8): ", "").trim();
+                    .findFirst().orElse("").replaceAll("Pilih menu \\(\\d+-\\d+\\): ", "").trim();
             return "\"" + baris + "\" dan \"" + pesan + "\"; aplikasi kembali ke menu";
+        });
+
+        // JU-11 (Regresi F01 - Negatif): akar salah ketik ditolak saat menuju PERBAIKAN
+        jalankan("JU-11", "Menolak akar salah ketik (tumpahan_cairann / asal_ketik)", () -> {
+            service.ubahStatus("T006", StatusTiket.DIAGNOSIS);
+            String pesan = harusGagal(IllegalArgumentException.class,
+                    () -> service.ubahStatus("T006", StatusTiket.PERBAIKAN, "tumpahan_cairann"));
+            pastikan(pesan.contains("tidak terdaftar"), "Pesan seharusnya menolak akar tidak terdaftar: " + pesan);
+            pastikan(service.cariTiket("T006").getStatus() == StatusTiket.DIAGNOSIS,
+                    "Status T006 harus tetap DIAGNOSIS");
+            pastikan(service.cariTiket("T006").getAkarKerusakan() == null,
+                    "Akar kerusakan T006 harus tetap null");
+            return "Salah ketik ditolak: \"" + pesan + "\"; status tetap DIAGNOSIS";
+        });
+
+        // JU-12 (Regresi F01 - Fallback Offline): validasi akar tetap berjalan tanpa PrologBridge
+        jalankan("JU-12", "Validasi akar fallback saat SWI-Prolog tidak tersedia", () -> {
+            BengkelService offline = new BengkelService(null);
+            offline.muatDataAwal();
+            String pesan = harusGagal(IllegalArgumentException.class,
+                    () -> offline.ubahStatus("T001", StatusTiket.PERBAIKAN, "asal_ketik"));
+            pastikan(pesan.contains("tidak terdaftar"), "Fallback harus menolak asal_ketik");
+            offline.ubahStatus("T001", StatusTiket.PERBAIKAN, "debu_menumpuk");
+            pastikan(offline.cariTiket("T001").getStatus() == StatusTiket.PERBAIKAN,
+                    "Akar sah debu_menumpuk harus tetap diterima");
+            return "Fallback offline menolak asal_ketik dan menerima debu_menumpuk";
+        });
+
+        // JU-13 (Fitur Baru F03): restock sparepart dan penjagaan integritas stok
+        jalankan("JU-13", "Restock sparepart SP03 (stok 0 -> 3) & tolak jumlah <= 0", () -> {
+            KomponenHardware sp03 = service.restockSparepart("SP03", 3);
+            pastikan(sp03.getStok() == 3, "Stok SP03 seharusnya menjadi 3");
+            pastikan(!service.cariStokKritis().contains(sp03), "SP03 seharusnya keluar dari daftar stok kritis");
+            harusGagal(IllegalArgumentException.class, () -> service.restockSparepart("SP03", 0));
+            pastikan(sp03.getStok() == 3, "Stok SP03 harus tetap 3 setelah gagal restock 0");
+            return "Stok SP03 0 -> 3 (keluar dari stok kritis); restock 0 ditolak";
+        });
+
+        // JU-14 (Fitur Baru F03 & Refactoring F04): tandai segel rusak mengubah hasil garansi Prolog
+        jalankan("JU-14", "Tandai segel T003 rusak & verifikasi cek_layak_garansi/3", () -> {
+            PrologBridge bridge = new PrologBridge();
+            TiketServis t003 = service.cariTiket("T003");
+            pastikan(t003.isSegelUtuh(), "Segel awal T003 seharusnya utuh");
+
+            // Menolak tiket yang belum SELESAI
+            harusGagal(IllegalStateException.class, () -> service.tandaiSegelRusak("T001"));
+
+            boolean hasilPrologSebelum = true;
+            boolean prologAktif = true;
+            try {
+                hasilPrologSebelum = bridge.cekKelayakanGaransi(t003, hariIni);
+            } catch (IllegalStateException e) {
+                prologAktif = false;
+            }
+            if (prologAktif) {
+                pastikan(hasilPrologSebelum, "Sebelum segel rusak, T003 harus layak garansi");
+            }
+
+            service.tandaiSegelRusak("T003");
+            pastikan(!t003.isSegelUtuh(), "Segel T003 seharusnya berubah menjadi rusak");
+            harusGagal(IllegalStateException.class, () -> service.tandaiSegelRusak("T003"));
+
+            if (prologAktif) {
+                boolean hasilPrologSesudah = bridge.cekKelayakanGaransi(t003, hariIni);
+                pastikan(!hasilPrologSesudah, "Sesudah segel rusak, T003 harus ditolak garansi oleh Prolog");
+                return "T003 layak (true) -> segel ditandai rusak -> ditolak Prolog (false)";
+            }
+            return "Segel T003 berhasil ditandai rusak (SWI-Prolog tidak aktif di mesin ini)";
         });
 
         System.out.println();

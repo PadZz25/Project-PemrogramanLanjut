@@ -21,7 +21,7 @@ public class TiketServis implements WarrantyEligible {
     private final LocalDate tanggalMasuk;
     private final LocalDate batasWaktu;
     private LocalDate tanggalSelesai;
-    private final boolean segelUtuh;
+    private boolean segelUtuh;
     private final List<KomponenHardware> komponenTerpakai;
 
     /**
@@ -130,6 +130,21 @@ public class TiketServis implements WarrantyEligible {
             throw new IllegalArgumentException("Kode akar kerusakan tidak boleh kosong.");
         }
         this.akarKerusakan = akar.trim().toLowerCase();
+    }
+
+    /**
+     * Menandai segel garansi servis telah rusak (satu arah, hanya untuk tiket SELESAI).
+     */
+    public void rusakkanSegel() {
+        if (status != StatusTiket.SELESAI) {
+            throw new IllegalStateException(String.format(
+                    "Segel garansi hanya berlaku pada tiket yang sudah SELESAI (status %s saat ini: %s).",
+                    idTiket, status));
+        }
+        if (!segelUtuh) {
+            throw new IllegalStateException("Segel garansi pada tiket " + idTiket + " sudah berstatus rusak.");
+        }
+        this.segelUtuh = false;
     }
 
     /**
